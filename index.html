@@ -1,0 +1,857 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BLACK+DECKER | Product Explorer</title>
+
+    <!-- MODEL VIEWER LIBRARY -->
+
+    <script type="module"
+        src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js">
+    </script>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f4f4;
+            color: #171717;
+        }
+
+        /* HEADER */
+
+        header {
+            background: #171717;
+            color: white;
+            padding: 22px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 5px solid #f36c21;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            border: 2px solid #f36c21;
+            padding: 8px 12px;
+        }
+
+        .logo span {
+            color: #f36c21;
+        }
+
+        header small {
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        /* MAIN CONTENT */
+
+        main {
+            max-width: 1440px;
+            margin: auto;
+            padding: 32px 5%;
+        }
+
+        .subtitle {
+            color: #a83e00;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        h1 {
+            font-size: 42px;
+            margin: 10px 0 25px;
+            text-transform: uppercase;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 310px;
+            gap: 20px;
+        }
+
+        /* MODEL VIEWER */
+
+        .viewer-container {
+            background: white;
+            border: 1px solid #dddddd;
+            min-width: 0;
+        }
+
+        model-viewer {
+            display: block;
+            width: 100%;
+            height: 600px;
+            background-color: #eaeaea;
+            --poster-color: #eaeaea;
+        }
+
+        .instruction {
+            padding: 12px 16px;
+            font-size: 12px;
+            color: #555555;
+        }
+
+        /* CONTROL PANEL */
+
+        .controls {
+            background: white;
+            padding: 24px;
+            border-top: 5px solid #f36c21;
+        }
+
+        .section {
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #dddddd;
+        }
+
+        h2 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0 0 12px;
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        button {
+            background: white;
+            color: #171717;
+            border: 1px solid #999999;
+            padding: 11px 15px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover,
+        button.active {
+            background: #171717;
+            color: white;
+            border-color: #171717;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .play-button {
+            background: #f36c21;
+            color: #171717;
+            border: none;
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 8px;
+        }
+
+        .reset-button {
+            width: 100%;
+        }
+
+        /* HOTSPOTS */
+
+        .hotspot {
+            background: #f36c21;
+            border: 2px solid white;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            padding: 0;
+            position: relative;
+            color: black;
+        }
+
+        .hotspot span {
+            position: absolute;
+            left: 32px;
+            top: -5px;
+            background: #171717;
+            color: white;
+            padding: 9px;
+            white-space: nowrap;
+            font-size: 12px;
+        }
+
+        .hotspot[hidden] {
+            display: none;
+        }
+
+        /* AR BUTTON */
+
+        #ar-button {
+            position: absolute;
+            bottom: 16px;
+            right: 16px;
+            background: #f36c21;
+            color: black;
+            border: none;
+            padding: 14px 20px;
+        }
+
+        #status {
+            font-size: 12px;
+            color: #555555;
+            line-height: 1.5;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #171717;
+            color: #bbbbbb;
+            padding: 20px 5%;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media (max-width: 760px) {
+
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            model-viewer {
+                height: 440px;
+            }
+
+            header small {
+                display: none;
+            }
+
+            h1 {
+                font-size: 30px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="logo">
+            BLACK<span>+</span>DECKER
+        </div>
+
+        <small>INTERACTIVE PRODUCT EXPERIENCE</small>
+
+    </header>
+
+    <!-- MAIN CONTENT -->
+
+    <main>
+
+        <div class="subtitle">
+            EXPLORE / CUSTOMISE / INTERACT
+        </div>
+
+        <h1>Product Explorer</h1>
+
+        <div class="layout">
+
+            <!-- 3D MODEL -->
+
+            <div class="viewer-container">
+
+                <model-viewer
+                    id="viewer"
+                    src="./FINAL .glb"
+                    alt="BLACK+DECKER Interactive Product"
+                    camera-controls
+                    touch-action="pan-y"
+                    loading="eager"
+                    reveal="auto"
+                    ar
+                    ar-modes="webxr scene-viewer quick-look"
+                    ar-scale="fixed"
+                    shadow-intensity="1"
+                    exposure="1"
+                    environment-image="neutral"
+                    camera-orbit="35deg 55deg auto"
+                    interpolation-decay="100">
+
+                    <!-- HOTSPOT 1 -->
+
+                    <button
+                        slot="hotspot-1"
+                        class="hotspot"
+                        data-position="0m 0.011m -0.37m"
+                        data-normal="0m 1m 0m"
+                        hidden>
+
+                        1
+                        <span>Foam Roller Base</span>
+
+                    </button>
+
+                    <!-- HOTSPOT 2 -->
+
+                    <button
+                        slot="hotspot-2"
+                        class="hotspot"
+                        data-position="0m 0.006m 0.05m"
+                        data-normal="0m 1m 0m"
+                        hidden>
+
+                        2
+                        <span>Mat Surface</span>
+
+                    </button>
+
+                    <!-- HOTSPOT 3 -->
+
+                    <button
+                        slot="hotspot-3"
+                        class="hotspot"
+                        data-position="0m 0.005m 0.428m"
+                        data-normal="0m 1m 0m"
+                        hidden>
+
+                        3
+                        <span>Logo</span>
+
+                    </button>
+
+                    <!-- AR BUTTON -->
+
+                    <button slot="ar-button" id="ar-button">
+                        VIEW IN AR
+                    </button>
+
+                </model-viewer>
+
+                <div class="instruction">
+                    Drag to rotate | Scroll or pinch to zoom
+                </div>
+
+            </div>
+
+            <!-- CONTROL PANEL -->
+
+            <aside class="controls">
+
+                <!-- CMF VARIANTS -->
+
+                <div class="section">
+
+                    <h2>01 / Colour & Finish</h2>
+
+                    <div class="button-group" id="variants">
+
+                        <button data-variant="V1">
+                            V1
+                        </button>
+
+                        <button data-variant="V2">
+                            V2
+                        </button>
+
+                        <button data-variant="V3">
+                            V3
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- PRESET CAMERA VIEWS -->
+
+                <div class="section">
+
+                    <h2>02 / Preset Views</h2>
+
+                    <div class="button-group" id="views">
+
+                        <button
+                            class="active"
+                            data-orbit="35deg 55deg auto">
+                            3/4 View
+                        </button>
+
+                        <button data-orbit="0deg 0deg auto">
+                            Top
+                        </button>
+
+                        <button data-orbit="90deg 90deg auto">
+                            Side
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- HOTSPOT CONTROLS -->
+
+                <div class="section">
+
+                    <h2>03 / Product Details</h2>
+
+                    <div class="button-group" id="hotspots">
+
+                        <button data-hotspot="1">
+                            01
+                        </button>
+
+                        <button data-hotspot="2">
+                            02
+                        </button>
+
+                        <button data-hotspot="3">
+                            03
+                        </button>
+
+                        <button id="all">
+                            Show All
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- ANIMATION CONTROLS -->
+
+                <div class="section">
+
+                    <h2>04 / Animation</h2>
+
+                    <button
+                        class="play-button"
+                        id="play"
+                        disabled>
+
+                        PLAY ALL ANIMATIONS
+
+                    </button>
+
+                    <button
+                        class="reset-button"
+                        id="reset"
+                        disabled>
+
+                        RESET ANIMATION
+
+                    </button>
+
+                    <p id="status" role="status">
+                        Loading 3D model...
+                    </p>
+
+                </div>
+
+                <p class="instruction">
+                    Explore the product in your own space
+                    using a compatible AR mobile device.
+                </p>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+        BLACK+DECKER | INTERACTIVE AR PRESENTATION |
+        STUDENT CONCEPT
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const viewer = document.getElementById("viewer");
+        const play = document.getElementById("play");
+        const reset = document.getElementById("reset");
+        const status = document.getElementById("status");
+
+        let animationPhase = 0;
+        let orangeAnimation = "";
+        let extraAnimations = [];
+
+
+        // ACTIVE BUTTON STYLING
+
+        function selectButton(group, selectedButton) {
+
+            document.querySelectorAll(group + " button")
+                .forEach(button => {
+
+                    button.classList.toggle(
+                        "active",
+                        button === selectedButton
+                    );
+
+                });
+
+        }
+
+
+        // WHEN THE MODEL FINISHES LOADING
+
+        viewer.addEventListener("load", () => {
+
+            const animations = viewer.availableAnimations;
+            const variants = viewer.availableVariants;
+
+            console.log("Animations:", animations);
+            console.log("CMF Variants:", variants);
+
+            orangeAnimation = animations.find(name =>
+                name.toLowerCase().includes("orange details")
+            ) || "";
+
+            if (animations.includes("Deattach")) {
+
+                viewer.animationName = "Deattach";
+                viewer.pause();
+                viewer.currentTime = 0;
+
+            }
+
+            if (variants.includes("V1")) {
+
+                viewer.variantName = "V1";
+
+                selectButton(
+                    "#variants",
+                    document.querySelector('[data-variant="V1"]')
+                );
+
+            }
+
+            document.querySelectorAll("[data-variant]")
+                .forEach(button => {
+
+                    button.disabled = !variants.includes(
+                        button.dataset.variant
+                    );
+
+                });
+
+            play.disabled = !animations.includes("Deattach");
+            reset.disabled = false;
+
+            status.textContent = "Ready to explore.";
+
+        });
+
+
+        // MODEL LOADING ERROR
+
+        viewer.addEventListener("error", (event) => {
+
+            status.textContent =
+                "Model failed to load. Check the GLB filename and folder.";
+
+            console.error("Model loading error:", event);
+
+        });
+
+
+        // CHECK IF MODEL VIEWER LIBRARY LOADED
+
+        setTimeout(() => {
+
+            if (!customElements.get("model-viewer")) {
+
+                status.textContent =
+                    "Model Viewer library failed to load. Check your internet connection.";
+
+            }
+
+        }, 10000);
+
+
+        // SWITCH CMF VARIANTS
+
+        document.querySelectorAll("[data-variant]")
+            .forEach(button => {
+
+                button.onclick = () => {
+
+                    if (!viewer.loaded) return;
+
+                    viewer.variantName = button.dataset.variant;
+
+                    selectButton("#variants", button);
+
+                };
+
+            });
+
+
+        // SWITCH PRESET CAMERA VIEWS
+
+        document.querySelectorAll("[data-orbit]")
+            .forEach(button => {
+
+                button.onclick = () => {
+
+                    viewer.cameraOrbit = button.dataset.orbit;
+
+                    selectButton("#views", button);
+
+                };
+
+            });
+
+
+        // TOGGLE INDIVIDUAL HOTSPOTS
+
+        function setHotspot(button, visible) {
+
+            const number = button.dataset.hotspot;
+
+            const hotspot = viewer.querySelector(
+                '[slot="hotspot-' + number + '"]'
+            );
+
+            hotspot.hidden = !visible;
+
+            button.classList.toggle("active", visible);
+
+            button.setAttribute("aria-pressed", visible);
+
+        }
+
+
+        const hotspotButtons = [
+            ...document.querySelectorAll("[data-hotspot]")
+        ];
+
+
+        function updateAllButton() {
+
+            const allVisible = hotspotButtons.every(
+                button => button.classList.contains("active")
+            );
+
+            document.getElementById("all").textContent =
+                allVisible ? "Hide All" : "Show All";
+
+        }
+
+
+        hotspotButtons.forEach(button => {
+
+            button.onclick = () => {
+
+                const visible =
+                    !button.classList.contains("active");
+
+                setHotspot(button, visible);
+
+                updateAllButton();
+
+            };
+
+        });
+
+
+        // SHOW OR HIDE ALL HOTSPOTS
+
+        document.getElementById("all").onclick = () => {
+
+            const allVisible = hotspotButtons.every(
+                button => button.classList.contains("active")
+            );
+
+            hotspotButtons.forEach(button => {
+
+                setHotspot(button, !allVisible);
+
+            });
+
+            updateAllButton();
+
+        };
+
+
+        // REMOVE ADDITIONAL ANIMATIONS
+
+        function clearExtraAnimations() {
+
+            if (typeof viewer.detachAnimation === "function") {
+
+                extraAnimations.forEach(name => {
+
+                    viewer.detachAnimation(name);
+
+                });
+
+            }
+
+            extraAnimations = [];
+
+        }
+
+
+        // PLAY ALL ANIMATIONS
+
+        play.onclick = () => {
+
+            if (!viewer.loaded) return;
+
+            if (!viewer.availableAnimations.includes("Deattach")) {
+
+                status.textContent = "Deattach animation not found.";
+
+                return;
+
+            }
+
+            viewer.pause();
+
+            clearExtraAnimations();
+
+            animationPhase = 1;
+
+            viewer.animationName = "Deattach";
+
+            viewer.currentTime = 0;
+
+            play.disabled = true;
+
+            status.textContent = "Phase 1: Detaching components...";
+
+            viewer.play({
+                repetitions: 1
+            });
+
+        };
+
+
+        // ANIMATION SEQUENCE
+
+        viewer.addEventListener("finished", () => {
+
+            if (animationPhase === 1) {
+
+                animationPhase = 2;
+
+                const animations = viewer.availableAnimations;
+
+                if (!animations.includes("action 1")) {
+
+                    animationPhase = 0;
+
+                    play.disabled = false;
+
+                    status.textContent = "action 1 animation not found.";
+
+                    return;
+
+                }
+
+                viewer.animationName = "action 1";
+
+                viewer.currentTime = 0;
+
+                status.textContent =
+                    "Phase 2: Raising product components...";
+
+                viewer.play({
+                    repetitions: 1
+                });
+
+                // PLAY ADDITIONAL ANIMATIONS TOGETHER
+
+                if (typeof viewer.appendAnimation === "function") {
+
+                    const simultaneousAnimations = [
+                        "action 1.001",
+                        orangeAnimation
+                    ];
+
+                    simultaneousAnimations.forEach(name => {
+
+                        if (name && animations.includes(name)) {
+
+                            viewer.appendAnimation(name, {
+                                repetitions: 1,
+                                weight: 1,
+                                fade: false,
+                                timeScale: 1
+                            });
+
+                            extraAnimations.push(name);
+
+                        }
+
+                    });
+
+                } else {
+
+                    status.textContent =
+                        "Playing action 1. Simultaneous animation API unavailable.";
+
+                }
+
+            } else if (animationPhase === 2) {
+
+                animationPhase = 0;
+
+                play.disabled = false;
+
+                status.textContent =
+                    "Animation complete. Replay or reset.";
+
+            }
+
+        });
+
+
+        // RESET ANIMATION
+
+        reset.onclick = () => {
+
+            animationPhase = 0;
+
+            viewer.pause();
+
+            clearExtraAnimations();
+
+            // Reload the model to restore all component positions.
+
+            play.disabled = true;
+            reset.disabled = true;
+
+            status.textContent = "Resetting product...";
+
+            viewer.src = "./FINAL .glb?reset=" + Date.now();
+
+        };
+
+    </script>
+
+</body>
+
+</html>
